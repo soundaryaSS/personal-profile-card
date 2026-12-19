@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundarya Siddanagoudra | Software Engineer</title>
+  <script>
+    // Resolve the theme before the page paints, even when storage is blocked.
+    const themeKey = 'personal-profile-card.theme';
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let selectedTheme;
+    try {
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        selectedTheme = savedTheme;
+      }
+    } catch {
+      // Fall back to the system preference.
+    }
+
+    function applyTheme() {
+      const theme = selectedTheme ?? (systemTheme.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      return theme;
+    }
+
+    applyTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      --page: #f7f5ef;
+      --surface: #fffdf8;
+      --text: #1d2030;
+      --muted: #505465;
+      --accent: #2946bf;
+      --line: #d8d7de;
+      --soft: #e9edff;
+      --button: #2946bf;
+      --button-hover: #20379a;
+      --button-text: #fff;
+      --success: #216447;
+      --impact: #233ba9;
+      --impact-text: #fff;
+      --impact-muted: #e0e7ff;
+      --art: #e8ecff;
+      --art-grid: #3a56af22;
+      --art-ink: #536ad0;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11131d;
+      --surface: #1a1e30;
+      --text: #f7f6fa;
+      --muted: #bec4d8;
+      --accent: #adbbff;
+      --line: #3a425d;
+      --soft: #252e52;
+      --button: #b4c0ff;
+      --button-hover: #d0d8ff;
+      --button-text: #171f53;
+      --success: #a6e2be;
+      --impact: #2c419f;
+      --impact-muted: #e3e9ff;
+      --art: #242e59;
+      --art-grid: #adbbff22;
+      --art-ink: #90a4ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .page {
+      width: min(100%, 74rem);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 5vw, 3rem);
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .identity { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .initials {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.75rem;
+      aspect-ratio: 1;
+      border-radius: 0.65rem;
+      background: var(--button);
+      color: var(--button-text);
+      font-weight: 750;
+      letter-spacing: -0.04em;
+    }
+
+    .name { font-weight: 750; letter-spacing: -0.025em; }
+    .role { font-size: 0.8125rem; color: var(--muted); }
+
+    .masthead-actions, .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .profile-links a, .project-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 650;
+      text-underline-offset: 0.2em;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid transparent;
+      border-radius: 0.65rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button svg { flex: none; width: 1rem; height: 1rem; }
+    .theme-toggle { background: var(--surface); color: var(--text); border-color: var(--line); }
+    .theme-toggle:hover { background: var(--soft); }
+    #theme-label { min-width: 0; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: clamp(1.5rem, 5vw, 4.5rem);
+      padding-block: clamp(2.25rem, 6vw, 4.5rem);
+    }
+
+    h1 {
+      max-width: 16ch;
+      font-size: clamp(2.5rem, 1.25rem + 3.8vw, 4.625rem);
+      line-height: 1.02;
+      letter-spacing: -0.07em;
+      text-wrap: balance;
+    }
+
+    h1 span { color: var(--accent); }
+    .intro .bio { max-width: 49ch; margin-top: 1.15rem; color: var(--muted); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .intro .tags { margin-top: 1.2rem; }
+
+    .tags li {
+      min-width: 0;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 0.375rem;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 0.78125rem;
+      font-weight: 650;
+    }
+
+    .impact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: clamp(1.25rem, 4vw, 2.375rem);
+      border: 1px solid transparent;
+      border-radius: 1rem;
+      background-color: var(--impact);
+      background-image: repeating-radial-gradient(circle at 101% 109%,
+        transparent 0 22px, #ffffff1c 23px 24px);
+      color: var(--impact-text);
+    }
+
+    .impact h2 {
+      color: var(--impact-muted);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .result { display: grid; gap: 0.15rem; }
+    .result-from {
+      color: var(--impact-muted);
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 650;
+    }
+
+    .result strong {
+      font-size: clamp(2.125rem, 4.3vw, 3.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+    }
+
+    .impact p:last-child { max-width: 32ch; color: var(--impact-muted); font-size: 0.9375rem; }
+
+    .projects { border-top: 1px solid var(--line); padding-block: 1.5rem clamp(1.75rem, 4vw, 3rem); }
+    .projects > h2 { margin-bottom: 1rem; font-size: 1.375rem; letter-spacing: -0.035em; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 0.875rem;
+      background: var(--surface);
+    }
+
+    /* Decorative CSS illustrations keep the portfolio usable offline. */
+    .project-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 6.5rem;
+      overflow: hidden;
+      border-radius: 0.8rem 0.8rem 0 0;
+      background-color: var(--art);
+      background-image: linear-gradient(var(--art-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--art-grid) 1px, transparent 1px);
+      background-position: center;
+      background-size: 1.25rem 1.25rem;
+      color: var(--art-ink);
+    }
+
+    .document-stack {
+      position: relative;
+      width: 3rem;
+      height: 3.6rem;
+      border: 2px solid currentColor;
+      border-radius: 0.25rem;
+      background: var(--surface);
+      box-shadow: -0.45rem 0.45rem var(--art), -0.45rem 0.45rem 0 2px currentColor;
+      transform: rotate(-8deg);
+    }
+
+    .document-stack::after {
+      content: '';
+      position: absolute;
+      inset: 0.8rem 0.5rem;
+      background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 7px);
+    }
+
+    .chart {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 0.325rem;
+      width: 6.25rem;
+      height: 3.6rem;
+      padding: 0.6rem;
+      border: 2px solid currentColor;
+      border-radius: 0.35rem;
+      background: var(--surface);
+      transform: rotate(-6deg);
+    }
+
+    .chart span {
+      width: 0.65rem;
+      height: var(--bar);
+      border-radius: 0.15rem 0.15rem 0 0;
+      background: currentColor;
+    }
+
+    .chart span:nth-child(1) { --bar: 38%; }
+    .chart span:nth-child(2) { --bar: 65%; }
+    .chart span:nth-child(3) { --bar: 52%; }
+    .chart span:nth-child(4) { --bar: 100%; }
+
+    .project-content { display: grid; align-content: start; gap: 0.65rem; padding: 1.1rem 1.25rem 1.25rem; }
+    .project h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.035em; }
+    .project p { max-width: 55ch; color: var(--muted); font-size: 0.9375rem; }
+    .project-link { justify-self: start; }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0.4rem 1rem;
+      padding-block: 1.2rem 1.6rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact > * { min-width: 0; }
+    .contact h2 { font-size: 0.875rem; }
+    .email { display: inline-block; color: var(--accent); text-underline-offset: 0.2em; }
+    .copy-button { background: var(--button); color: var(--button-text); }
+    .copy-button:hover { background: var(--button-hover); }
+    .copy-status, .manual-copy { grid-column: 1 / -1; }
+    .copy-status { min-height: 1.4em; font-size: 0.875rem; color: var(--muted); }
+    .copy-status[data-success] { color: var(--success); }
+
+    .manual-copy {
+      width: min(100%, 28rem);
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--muted);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: max(1rem, 16px);
+    }
+
+    .clipboard-selection {
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      opacity: 0;
+      font-size: 16px;
+    }
+
+    @media (max-width: 46rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 37rem) {
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 26rem) {
+      .contact { grid-template-columns: minmax(0, 1fr); }
+      .copy-button { justify-self: start; }
+    }
+
+    @media (forced-colors: active) {
+      .impact { border-color: CanvasText; }
+      button:focus-visible, a:focus-visible, input:focus-visible { outline-color: Highlight; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: box-shadow 180ms ease; }
+      button:hover { box-shadow: 0 2px 8px #0004; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      /* Use the browser's dark palette when scripts are disabled. */
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: Canvas;
+        --surface: Canvas;
+        --text: CanvasText;
+        --muted: CanvasText;
+        --accent: LinkText;
+        --line: GrayText;
+        --soft: Canvas;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="identity">
+        <div class="initials" aria-hidden="true">SS</div>
+        <div>
+          <p class="name">Soundarya Siddanagoudra</p>
+          <p class="role">Software Engineer · Backend, Data &amp; AI</p>
+        </div>
+      </div>
+      <div class="masthead-actions">
+        <nav class="profile-links" aria-label="Professional profiles">
+          <a href="https://github.com/soundaryaSS">GitHub</a>
+          <a href="https://linkedin.com/in/soundarya-ss">LinkedIn</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" hidden>
+          <svg id="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+          </svg>
+          <svg id="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M20.8 14a9 9 0 0 1-10.9-10.8A9 9 0 1 0 20.8 14Z" />
+          </svg>
+          <span id="theme-label"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="intro">
+          <h1 id="intro-title">I build Python backends, data pipelines, and <span>AI tools.</span></h1>
+          <p class="bio">At Tietoevry, I built REST APIs and a PostgreSQL pipeline that streamed CSV datasets with more than 100,000 rows.</p>
+          <ul class="tags" role="list" aria-label="Technical skills">
+            <li>Python</li>
+            <li>PostgreSQL</li>
+            <li>LangChain</li>
+          </ul>
+        </div>
+
+        <section class="impact" aria-labelledby="impact-title">
+          <h2 id="impact-title">Vendor payment reconciliation</h2>
+          <p class="result"><span class="result-from">From 3 days to</span> <strong>under 2 hours</strong></p>
+          <p>I built a Python reconciliation engine at Tietoevry that automated vendor payment audits.</p>
+        </section>
+      </section>
+
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="project-grid">
+          <article class="project" aria-labelledby="document-title">
+            <div class="project-art" aria-hidden="true"><div class="document-stack"></div></div>
+            <div class="project-content">
+              <h3 id="document-title">Document Q&amp;A Assistant</h3>
+              <p>Searches across multiple PDFs and answers follow-up questions using the passages it retrieves.</p>
+              <ul class="tags" role="list" aria-label="Project technologies">
+                <li>LangChain</li>
+                <li>FAISS</li>
+                <li>Gemini API</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="finance-title">
+            <div class="project-art" aria-hidden="true">
+              <div class="chart"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-content">
+              <h3 id="finance-title">Financial Copilot</h3>
+              <p>Turns plain-language questions into ledger audits and month-over-month variance analysis.</p>
+              <ul class="tags" role="list" aria-label="Project technologies">
+                <li>FastAPI</li>
+                <li>React</li>
+                <li>Pandas</li>
+              </ul>
+              <a class="project-link" href="https://github.com/soundaryaSS/financial-review"
+                aria-label="View Code for Financial Copilot">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <div>
+        <h2>Contact</h2>
+        <a class="email" id="profile-email"
+          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=soundaryass264%40gmail.com"
+          target="_blank" rel="noopener"
+          aria-label="Email soundaryass264@gmail.com in Gmail (opens in a new tab)">soundaryass264@gmail.com</a>
+      </div>
+      <button class="copy-button" type="button" id="copy-email" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+        </svg>
+        Copy Email
+      </button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <input class="manual-copy" id="manual-email" type="text" readonly hidden
+        aria-label="Email address for manual copying" aria-describedby="copy-status">
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.querySelector('#theme-toggle');
+    const themeLabel = document.querySelector('#theme-label');
+    const sunIcon = document.querySelector('#sun-icon');
+    const moonIcon = document.querySelector('#moon-icon');
+
+    function updateTheme() {
+      const isDark = applyTheme() === 'dark';
+      const action = isDark ? 'Light mode' : 'Dark mode';
+      themeLabel.textContent = action;
+      themeToggle.setAttribute('aria-label', `Switch to ${action.toLowerCase()}`);
+      sunIcon.toggleAttribute('hidden', !isDark);
+      moonIcon.toggleAttribute('hidden', isDark);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      selectedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(themeKey, selectedTheme);
+      } catch {
+        // Keep the selected theme for this visit if storage is blocked.
+      }
+      updateTheme();
+    });
+
+    if (systemTheme.addEventListener) {
+      systemTheme.addEventListener('change', updateTheme);
+    } else {
+      systemTheme.addListener(updateTheme);
+    }
+    updateTheme();
+    themeToggle.hidden = false;
+
+    const emailLink = document.querySelector('#profile-email');
+    const copyButton = document.querySelector('#copy-email');
+    const copyStatus = document.querySelector('#copy-status');
+    const manualEmail = document.querySelector('#manual-email');
+    let copyInProgress = false;
+    let copyStatusTimer;
+
+    // A selected text field supports copying when the Clipboard API is unavailable.
+    function copyWithSelection(address) {
+      const field = document.createElement('textarea');
+      field.className = 'clipboard-selection';
+      field.value = address;
+      field.readOnly = true;
+      field.tabIndex = -1;
+      field.setAttribute('aria-label', 'Email address');
+      const previousFocus = document.activeElement;
+      document.body.append(field);
+      try {
+        field.focus({ preventScroll: true });
+        field.select();
+        field.setSelectionRange(0, address.length);
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+      }
+    }
+
+    async function copyAddress(address) {
+      // For local files, try selection while the original click is still active.
+      const isLocalFile = location.protocol === 'file:';
+      if (isLocalFile && copyWithSelection(address)) return true;
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(address);
+          return true;
+        } catch {
+          // Clipboard permissions can still block the write.
+        }
+      }
+      return !isLocalFile && copyWithSelection(address);
+    }
+
+    copyButton.addEventListener('click', async () => {
+      if (copyInProgress) return;
+      copyInProgress = true;
+      clearTimeout(copyStatusTimer);
+      copyStatus.textContent = '';
+
+      const address = emailLink.textContent.trim();
+      const copied = await copyAddress(address);
+      copyInProgress = false;
+      copyStatus.toggleAttribute('data-success', copied);
+      if (copied) {
+        if (document.activeElement === manualEmail) copyButton.focus();
+        manualEmail.hidden = true;
+        copyStatus.textContent = 'Copied!';
+        copyStatusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
+      } else {
+        manualEmail.value = address;
+        manualEmail.hidden = false;
+        copyStatus.textContent = 'Automatic copying is blocked. Copy the address from the field below.';
+        if (document.activeElement === copyButton) {
+          manualEmail.focus();
+          manualEmail.setSelectionRange(0, address.length);
+        }
+      }
+    });
+
+    copyButton.hidden = false;
+  </script>
+</body>
+</html>
