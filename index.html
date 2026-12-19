@@ -78,7 +78,7 @@
       background: var(--page);
       color: var(--text);
       line-height: 1.55;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .page {
@@ -185,7 +185,12 @@
       list-style: none;
     }
 
-    .intro .tags { margin-top: 1.2rem; }
+    .skills-label {
+      margin: 1.2rem 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 650;
+    }
 
     .tags li {
       min-width: 0;
@@ -315,6 +320,12 @@
     .project h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.035em; }
     .project p { max-width: 55ch; color: var(--muted); font-size: 0.9375rem; }
     .project-link { justify-self: start; }
+    .project .project-note {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: 0.875rem;
+    }
 
     .contact {
       display: grid;
@@ -327,7 +338,7 @@
 
     .contact > * { min-width: 0; }
     .contact h2 { font-size: 0.875rem; }
-    .email { display: inline-block; color: var(--accent); text-underline-offset: 0.2em; }
+    .email { display: inline-block; color: var(--accent); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
     .copy-button { background: var(--button); color: var(--button-text); }
     .copy-button:hover { background: var(--button-hover); }
     .copy-status, .manual-copy { grid-column: 1 / -1; }
@@ -390,6 +401,9 @@
         --accent: LinkText;
         --line: GrayText;
         --soft: Canvas;
+        --art: Canvas;
+        --art-grid: ButtonFace;
+        --art-ink: GrayText;
       }
     }
   </style>
@@ -427,7 +441,8 @@
         <div class="intro">
           <h1 id="intro-title">I build Python backends, data pipelines, and <span>AI tools.</span></h1>
           <p class="bio">At Tietoevry, I built REST APIs and a PostgreSQL pipeline that streamed CSV datasets with more than 100,000 rows.</p>
-          <ul class="tags" role="list" aria-label="Technical skills">
+          <h2 class="skills-label" id="core-skills-title">Core technical skills</h2>
+          <ul class="tags" role="list" aria-labelledby="core-skills-title">
             <li>Python</li>
             <li>PostgreSQL</li>
             <li>LangChain</li>
@@ -454,6 +469,7 @@
                 <li>FAISS</li>
                 <li>Gemini API</li>
               </ul>
+              <p class="project-note">Local / private project</p>
             </div>
           </article>
 
@@ -481,9 +497,8 @@
       <div>
         <h2>Contact</h2>
         <a class="email" id="profile-email"
-          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=soundaryass264%40gmail.com"
-          target="_blank" rel="noopener"
-          aria-label="Email soundaryass264@gmail.com in Gmail (opens in a new tab)">soundaryass264@gmail.com</a>
+          href="mailto:soundaryass264@gmail.com"
+          aria-label="Email soundaryass264@gmail.com">soundaryass264@gmail.com</a>
       </div>
       <button class="copy-button" type="button" id="copy-email" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
